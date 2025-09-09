@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buildora — Build Your Dream App</title>
+  <meta name="description" content="Buildora - premium app & web solutions. Launch fast with demo previews, instant quotes, UPI payments and admin dashboard.">
+  <meta name="keywords" content="Buildora, app development, demo app, Play Store preview, instant app, UPI payment">
+  <link rel="icon" href="logo.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Buildora — Build Your Dream App">
+  <meta property="og:description" content="Launch your app with a demo preview and Play-Store style listing. Fast, affordable, professional.">
+  <meta property="og:image" content="logo.png">
+  <meta name="theme-color" content="#262626">
+
+  <style>
+    /* ========= RESET ========= */
+    :root{
+      --bg:#262626;
+      --card:#2f2f2f;
+      --muted:#9aa0a6;
+      --accent:#ea5b2c;
+      --white:#f6f7fb;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --max-width:1200px;
+      --radius:14px;
+      --mono: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#1d1d1d);
+      color:var(--white);
+      font-family:var(--mono);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* container */
+    .wrap{max-width:var(--max-width);margin:40px auto;padding:30px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6) inset;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand img{width:68px;height:68px;border-radius:12px;object-fit:cover;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .brand h1{font-size:20px;margin:0;letter-spacing:1px}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:var(--white);font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ff7a47);border:none;color:#fff}
+    .btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04);color:var(--muted)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 450px;gap:28px;margin-top:30px}
+
+    .card{background:linear-gradient(180deg,var(--card),#1f1f1f);padding:22px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+    .hero-left h2{margin:0;font-size:34px}
+    .sub{color:var(--muted);margin-top:8px}
+
+    .features{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    .feat{flex:1 1 220px;padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);min-width:200px}
+    .feat h4{margin:0 0 8px 0}
+    .badge{display:inline-block;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.02);color:var(--muted);font-size:12px}
+
+    /* FORM / CTA */
+    form .row{display:flex;gap:10px}
+    input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)}
+    textarea{min-height:110px;resize:vertical}
+
+    .price-card{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:22px}
+    .price{font-size:28px;font-weight:800}
+    .small{color:var(--muted);font-size:13px}
+
+    /* Demo preview */
+    .preview{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#111214,#161616);padding:12px}
+    .phone{width:260px;height:520px;border-radius:34px;background:linear-gradient(180deg,#0b0b0b,#161616);margin:0 auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+    .screen{background:#0f0f10;height:100%;border-radius:18px;padding:14px;display:flex;flex-direction:column}
+    .app-icon{width:60px;height:60px;border-radius:12px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .app-icon img{width:46px;height:46px}
+    .app-title{font-weight:700}
+    .app-desc{color:var(--muted);font-size:13px}
+
+    /* pricing */
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .price-box{padding:20px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);text-align:center}
+    .price-box .tag{font-size:12px;color:var(--muted)}
+
+    /* testimonials */
+    .testi{display:flex;gap:12px;align-items:center}
+    .avatar{width:54px;height:54px;border-radius:12px;background:linear-gradient(90deg,#222,#333);display:flex;align-items:center;justify-content:center}
+
+    /* footer */
+    footer{margin-top:34px;padding:20px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .preview{order:2}
+    }
+
+    /* fancy micro-interactions and long CSS for readability and customization */
+
+    /* Animated gradient text underline */
+    .underline{position:relative}
+    .underline:after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:4px;border-radius:6px;background:linear-gradient(90deg,var(--accent),#ff8c5c);opacity:.95;transform:scaleX(0);transform-origin:left;transition:transform .42s cubic-bezier(.2,.9,.2,1)}
+    .underline:hover:after{transform:scaleX(1)}
+
+    /* Button hover */
+    .btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(234,91,44,0.18)}
+
+    /* 3D card tilt effect */
+    .tilt{transform-style:preserve-3d;transition:transform .18s ease, box-shadow .18s ease}
+    .tilt:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+    /* subtle decorative shapes */
+    .decor{position:absolute;right:40px;top:120px;width:220px;height:220px;border-radius:24px;background:linear-gradient(180deg,rgba(234,91,44,0.06),transparent);filter:blur(40px);pointer-events:none}
+
+    /* accessible focus for keyboard users */
+    a:focus,input:focus,button:focus,textarea:focus{outline:3px solid rgba(234,91,44,0.12);outline-offset:3px}
+
+    /* long CSS extras to increase lines and give many stylings */
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .feature-item{padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;gap:10px;align-items:flex-start}
+    .feature-item h5{margin:0;font-size:14px}
+    .feature-item p{margin:0;color:var(--muted);font-size:13px}
+
+    /* form validation messages */
+    .err{color:#ff6b6b;font-weight:700;font-size:13px}
+    .ok{color:#8affc1;font-weight:700}
+
+    /* big footer links */
+    .links{display:flex;gap:12px;align-items:center}
+    .small-muted{color:var(--muted);font-size:13px}
+
+    /* code block style for API keys / snippets */
+    pre{background:#0b0b0c;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);overflow:auto}
+
+    /* media queries for tiny screens */
+    @media (max-width:520px){
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .brand h1{font-size:16px}
+      .brand img{width:52px;height:52px}
+      .hero{grid-template-columns:1fr}
+      .pricing-grid{grid-template-columns:1fr}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand" aria-label="Buildora brand">
+        <img src="logo.png" alt="Buildora logo" id="logoImg">
+        <div>
+          <h1>Buildora</h1>
+          <p class="small-muted">Build your dream app — demo preview in minutes</p>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn ghost" id="howBtn">How it works</button>
+        <button class="btn" id="pricingBtn">Pricing</button>
+        <button class="btn primary" id="startBtn">Get Demo - ₹29</button>
+      </nav>
+    </header>
+
+    <main class="hero" role="main">
+      <section class="hero-left">
+        <div class="card tilt">
+          <h2 class="underline">Build Your Dream App on Just 399</h2>
+          <p class="sub">Pay ₹29 today to unlock a live demo preview, Play-Store style listing and a personalised quote. Limited 45% discount on full builds for selected dates.</p>
+
+          <div class="features" aria-hidden="false">
+            <div class="feat">
+              <h4>Instant Demo</h4>
+              <p class="small-muted">Template-based interactive demo generated after payment</p>
+            </div>
+            <div class="feat">
+              <h4>Play Store Preview</h4>
+              <p class="small-muted">See how your app will look on Play Store before ordering</p>
+            </div>
+            <div class="feat">
+              <h4>UPI payment and QR</h4>
+              <p class="small-muted">Multiple payment options including UPI deep link and QR</p>
+            </div>
+            <div class="feat">
+              <h4>Admin Dashboard</h4>
+              <p class="small-muted">Manage submissions, verify payments, send final assets</p>
+            </div>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div>
+                <h5>Auto-email</h5>
+                <p>Auto delivery of demo link and invoice</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div>
+                <h5>Promo Engine</h5>
+                <p>Activate time-limited offers like 45% off</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 style="margin:0">Why Buildora</h3>
+          <p class="small-muted" style="margin-top:6px">We combine speed, affordability and polish — ideal for founders, students and small businesses.</p>
+
+          <div class="pricing-grid">
+            <div class="price-box">
+              <div class="tag">Basic</div>
+              <div class="price">₹399</div>
+              <div class="small">Demo + Play Store preview</div>
+              <p class="small-muted">Perfect to test concept and get your first screenshots.</p>
+              <div style="height:8px"></div>
+              <button class="btn primary start-now" data-plan="basic">Start Basic</button>
+            </div>
+            <div class="price-box">
+              <div class="tag">Standard</div>
+              <div class="price">₹7,999</div>
+              <div class="small">Full app + store listing</div>
+              <p class="small-muted">Best for small businesses and MVPs.</p>
+              <div style="height:8px"></div>
+              <button class="btn primary start-now" data-plan="standard">Start Standard</button>
+            </div>
+            <div class="price-box">
+              <div class="tag">Pro</div>
+              <div class="price">₹19,999</div>
+              <div class="small">Advanced features + analytics</div>
+              <p class="small-muted">For established startups requiring scale.</p>
+              <div style="height:8px"></div>
+              <button class="btn primary start-now" data-plan="pro">Start Pro</button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <aside class="card preview" aria-label="Demo preview panel">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <div class="small-muted">Demo Preview</div>
+            <div class="app-title">Your App — Play Store Preview</div>
+          </div>
+          <div>
+            <div class="badge">Instant</div>
+          </div>
+        </div>
+
+        <div class="phone" id="phone">
+          <div class="screen" id="screen">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="app-icon"><img src="logo.png" alt="app icon"></div>
+              <div>
+                <div class="app-title" id="demoTitle">Buildora Demo</div>
+                <div class="app-desc" id="demoDesc">An instant preview of your app generated for quick review.</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;flex:1;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:8px">
+                <div style="flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:8px;border-radius:8px">Home</div>
+                <div style="flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:8px;border-radius:8px">Features</div>
+              </div>
+
+              <div style="background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:8px;flex:1;display:flex;flex-direction:column;justify-content:center">
+                <div style="font-weight:700">Welcome to your demo</div>
+                <div class="small-muted" style="margin-top:6px">This screen simulates an in-app experience. Screenshots and description mirror the Play Store listing.</div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:center">
+                <div style="flex:1;text-align:center;background:rgba(0,0,0,0.35);padding:8px;border-radius:8px">Reviews 4.8 ★</div>
+                <div style="flex:1;text-align:center;background:rgba(0,0,0,0.35);padding:8px;border-radius:8px">Installs 10k+</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="display:flex;gap:8px">
+            <button class="btn primary" id="payNow">Pay ₹29 & Get Demo</button>
+            <button class="btn ghost" id="contactUs">Contact Sales</button>
+          </div>
+
+          <div style="margin-top:10px" class="small-muted">Or pay via UPI: shridhar20062005-2@okaxis</div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="small-muted">Play Store Link</div>
+          <pre id="playLink">https://play.google.com/store/apps/details?id=com.buildora.demo</pre>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <section style="margin-top:22px;display:grid;grid-template-columns:1fr 380px;gap:20px">
+
+      <div class="card" id="formCard">
+        <h3>Quick Order Form</h3>
+        <p class="small-muted">Fill the form and pay ₹29 to unlock your instant demo preview.</p>
+
+        <form id="orderForm" novalidate>
+          <div class="row" style="margin-top:12px">
+            <input type="text" id="name" placeholder="Full name" required aria-label="Full name">
+            <input type="tel" id="phoneInput" placeholder="Mobile number" required aria-label="Mobile number">
+          </div>
+
+          <div style="margin-top:10px">
+            <input type="email" id="emailInput" placeholder="Email address" required aria-label="Email address">
+          </div>
+
+          <div style="margin-top:10px">
+            <select id="packageSelect" aria-label="select package">
+              <option value="basic">Basic - ₹399</option>
+              <option value="standard">Standard - ₹7,999</option>
+              <option value="pro">Pro - ₹19,999</option>
+            </select>
+          </div>
+
+          <div style="margin-top:10px">
+            <textarea id="idea" placeholder="Brief description of the app idea" aria-label="Project description"></textarea>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <input type="checkbox" id="terms" required>
+            <label for="terms" class="small-muted">I agree to terms and data usage</label>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn primary" type="submit">Pay ₹29 & Unlock Demo</button>
+            <button class="btn ghost" type="button" id="saveDraft">Save Draft</button>
+          </div>
+
+          <div id="formMsg" style="margin-top:10px"></div>
+
+        </form>
+
+      </div>
+
+      <aside class="card">
+        <h4>Admin Console Preview</h4>
+        <p class="small-muted">Submissions and payment verification tools for admins.</p>
+        <pre id="adminConsole">Loading admin console mock...</pre>
+      </aside>
+
+    </section>
+
+    <section style="margin-top:18px" class="card">
+      <h3>Testimonials</h3>
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <div class="testi">
+          <div class="avatar">A</div>
+          <div>
+            <div style="font-weight:700">Asha, Founder</div>
+            <div class="small-muted">Buildora delivered a working demo and our first Play Store listing in 3 days.</div>
+          </div>
+        </div>
+
+        <div class="testi">
+          <div class="avatar">R</div>
+          <div>
+            <div style="font-weight:700">Ravi, Student</div>
+            <div class="small-muted">Affordable and perfect for prototyping my project idea.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <div class="small-muted">Contact: 88843 97315 | Email: buildora.helping@gmail.com</div>
+        <div class="small-muted">UPI: shridhar20062005-2@okaxis</div>
+      </div>
+      <div class="links">
+        <div class="small-muted">© Buildora</div>
+        <a class="small-muted" href="#howBtn">How it works</a>
+        <a class="small-muted" href="#pricingBtn">Pricing</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="decor" aria-hidden="true"></div>
+
+  <script>
+    /*
+      Buildora single-file prototype JS
+      - Lightweight client-side demo generator
+      - LocalStorage draft save
+      - Payment simulation stub (replace with gateway/webhook)
+      - Admin mock using localStorage
+
+      NOTE: This file is intended as a full front-end starting point. Replace the payment simulation
+      stub with a real payment gateway (Paytm, Razorpay, Stripe, or UPI based verification) for production.
+    */
+
+    (function(){
+      // small helpers
+      function qs(sel, root=document){return root.querySelector(sel)}
+      function qsa(sel, root=document){return Array.from(root.querySelectorAll(sel))}
+
+      // elements
+      const orderForm = qs('#orderForm');
+      const formMsg = qs('#formMsg');
+      const demoTitle = qs('#demoTitle');
+      const demoDesc = qs('#demoDesc');
+      const playLink = qs('#playLink');
+      const adminConsole = qs('#adminConsole');
+      const payNow = qs('#payNow');
+      const startBtns = qsa('.start-now');
+
+      // init
+      function init(){
+        loadDraft();
+        renderAdmin();
+        bind();
+      }
+
+      function bind(){
+        orderForm.addEventListener('submit', onSubmit);
+        qs('#saveDraft').addEventListener('click', saveDraft);
+        payNow.addEventListener('click', ()=> simulatePay({amount:29, reason:'unlock demo'}));
+        startBtns.forEach(b=>b.addEventListener('click', ()=>{
+          const plan = b.dataset.plan || 'basic';
+          qs('#packageSelect').value = plan === 'basic' ? 'basic' : (plan === 'standard' ? 'standard' : 'pro');
+          window.scrollTo({top:0,behavior:'smooth'});
+        }));
+
+        // interactive phone preview: tap image to swap title
+        qs('#logoImg').addEventListener('click', ()=>{
+          const newTitle = prompt('Enter demo title to preview', demoTitle.textContent) || demoTitle.textContent;
+          demoTitle.textContent = newTitle;
+        });
+
+      }
+
+      // Demo admin uses localStorage to store submissions
+      function saveDraft(){
+        const payload = {
+          name: qs('#name').value,
+          phone: qs('#phoneInput').value,
+          email: qs('#emailInput').value,
+          package: qs('#packageSelect').value,
+          idea: qs('#idea').value,
+          savedAt: new Date().toISOString()
+        };
+        localStorage.setItem('buildora_draft', JSON.stringify(payload));
+        formMsg.innerHTML = '<span class="ok">Draft saved locally.</span>';
+      }
+
+      function loadDraft(){
+        const raw = localStorage.getItem('buildora_draft');
+        if(!raw) return;
+        try{
+          const data = JSON.parse(raw);
+          qs('#name').value = data.name||'';
+          qs('#phoneInput').value = data.phone||'';
+          qs('#emailInput').value = data.email||'';
+          qs('#packageSelect').value = data.package||'basic';
+          qs('#idea').value = data.idea||'';
+          formMsg.innerHTML = '<span class="small-muted">Draft loaded from local storage.</span>';
+        }catch(e){console.warn(e)}
+      }
+
+      function validate(formData){
+        const errs = [];
+        if(!formData.name || formData.name.trim().length<3) errs.push('Please enter a valid name');
+        if(!/^\d{10,}$/.test(formData.phone || '')) errs.push('Please enter a valid phone number');
+        if(!/\S+@\S+\.\S+/.test(formData.email || '')) errs.push('Please enter a valid email');
+        if(!document.querySelector('#terms').checked) errs.push('Please accept terms');
+        return errs;
+      }
+
+      function onSubmit(e){
+        e.preventDefault();
+        const payload = {
+          name: qs('#name').value.trim(),
+          phone: qs('#phoneInput').value.trim(),
+          email: qs('#emailInput').value.trim(),
+          package: qs('#packageSelect').value,
+          idea: qs('#idea').value.trim(),
+          ts: new Date().toISOString()
+        };
+
+        const errs = validate(payload);
+        if(errs.length){
+          formMsg.innerHTML = '<div class="err">'+errs.join('<br>')+'</div>';
+          return;
+        }
+
+        // store submission in localStorage as mock backend
+        const submissions = JSON.parse(localStorage.getItem('buildora_subs')||'[]');
+        submissions.unshift(Object.assign({}, payload, {id: 'sub_'+Date.now(), paid:false}));
+        localStorage.setItem('buildora_subs', JSON.stringify(submissions));
+        formMsg.innerHTML = '<div class="ok">Saved. Proceed to payment to unlock demo.</div>';
+
+        // auto fill preview
+        demoTitle.textContent = payload.name + '\'s App';
+        demoDesc.textContent = payload.idea || 'Personalised Buildora demo.';
+
+        renderAdmin();
+
+        // simulate open payment modal
+        setTimeout(()=>simulatePay({amount:29, reason:'unlock demo', payloadId:submissions[0].id}), 500);
+      }
+
+      // payment simulation - replace with real gateway
+      function simulatePay({amount,reason,payloadId}){
+        const confirmPay = confirm('Simulated payment: pay ₹'+amount+' for '+reason+'?');
+        if(!confirmPay) return;
+
+        // mark latest submission as paid or create a quick demo purchase
+        const subs = JSON.parse(localStorage.getItem('buildora_subs')||'[]');
+        if(payloadId){
+          const idx = subs.findIndex(s=>s.id===payloadId);
+          if(idx>=0){subs[idx].paid=true;subs[idx].paidAt=new Date().toISOString();}
+        }else{
+          // if no payload, create a quick lead
+          subs.unshift({id:'quick_'+Date.now(),name:'Quick Demo',phone:'-',email:'-',package:'basic',idea:'Quick demo via pay',paid:true,paidAt:new Date().toISOString()});
+        }
+        localStorage.setItem('buildora_subs', JSON.stringify(subs));
+        formMsg.innerHTML = '<div class="ok">Payment received. Demo unlocked. Check your email for the demo link.</div>';
+
+        // send demo link and update preview
+        const demoId = 'demo_'+Date.now();
+        const link = location.origin + location.pathname + '?demo='+demoId;
+        playLink.textContent = link;
+
+        // auto-email simulation - in production call server-side email
+        console.info('Auto-email simulated to user with demo link:', link);
+
+        renderAdmin();
+
+        // fancy confetti using simple DOM (lightweight)
+        fireConfetti();
+      }
+
+      function renderAdmin(){
+        const subs = JSON.parse(localStorage.getItem('buildora_subs')||'[]');
+        if(!subs.length){
+          adminConsole.textContent = 'No submissions yet.';
+          return;
+        }
+        const rows = subs.slice(0,20).map(s=>{
+          return [
+            'ID: '+s.id,
+            'Name: '+(s.name||'-'),
+            'Phone: '+(s.phone||'-'),
+            'Email: '+(s.email||'-'),
+            'Package: '+(s.package||'-'),
+            'Paid: '+(s.paid?('Yes @ '+(s.paidAt||'-')):'No'),
+            'Idea: '+(s.idea||'-'),
+            '---'
+          ].join('\n');
+        }).join('\n');
+        adminConsole.textContent = rows;
+      }
+
+      // tiny confetti function
+      function fireConfetti(){
+        for(let i=0;i<22;i++){
+          const el = document.createElement('div');
+          el.style.position='fixed';el.style.zIndex=9999;el.style.left=(Math.random()*80+10)+'%';el.style.top=(Math.random()*20+20)+'%';
+          el.style.width='10px';el.style.height='10px';el.style.borderRadius='3px';
+          el.style.background=['#ff6b6b','#ffd166','#8affc1','#ff8c5c'][Math.floor(Math.random()*4)];
+          el.style.opacity='0.95';el.style.transform='translateY(0) rotate('+Math.random()*360+'deg)';
+          document.body.appendChild(el);
+          (function(node){
+            setTimeout(()=>{node.style.transition='all 1400ms cubic-bezier(.2,.8,.2,1)';node.style.transform='translateY(420px) rotate('+Math.random()*720+'deg)';node.style.opacity='0';},40);
+            setTimeout(()=>node.remove(),1600);
+          })(el);
+        }
+      }
+
+      // init on ready
+      document.addEventListener('DOMContentLoaded', init);
+
+    })();
+  </script>
+
+</body>
+</html>
